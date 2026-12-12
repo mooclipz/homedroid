@@ -18,7 +18,7 @@ object MinecraftCore {
     /** The heap the run script gives Java when homedroid.txt doesn't say otherwise. */
     const val DEFAULT_MEMORY_MB = 1024
     const val MEMORY_MIN_MB = 512
-    const val MEMORY_MAX_MB = 2048
+    const val MEMORY_MAX_MB = 6144
 
     /** The players and online-mode defaults the run script writes to a fresh server.properties. */
     const val DEFAULT_PLAYERS = 5
