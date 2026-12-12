@@ -97,7 +97,7 @@ class MinecraftCoreTest {
     fun memoryIsClampedAndInvalidSettingsThrow() {
         val dir = MinecraftCore.dir(tmp.root).apply { mkdirs() }
         File(dir, "homedroid.txt").writeText("xmx-mb=9999\n")
-        assertEquals(2048, MinecraftCore.state(tmp.root).memoryMb)
+        assertEquals(6144, MinecraftCore.state(tmp.root).memoryMb)
         File(dir, "homedroid.txt").writeText("xmx-mb=128\n")
         assertEquals(512, MinecraftCore.state(tmp.root).memoryMb)
 
@@ -515,7 +515,7 @@ class MinecraftCoreTest {
             MinecraftCore.apply(tmp.root, networkCompressionThreshold = 63)
         }
         assertThrowsMessage("Network compression must be -1 or between 64 and 1024") {
-            MinecraftCore.apply(tmp.root, networkCompressionThreshold = 2048)
+            MinecraftCore.apply(tmp.root, networkCompressionThreshold = 6144)
         }
         assertThrowsMessage("The GC profile must be default or low-ram-g1gc") {
             MinecraftCore.apply(tmp.root, gcProfile = "zgc")
@@ -985,7 +985,7 @@ class MinecraftCoreTest {
         // A heavy server: view 10, simulation 8, default density, nether on, 20 players, no compression.
         val heavy = MinecraftCore.apply(
             tmp.newFolder("heavy"),
-            memoryMb = 2048,
+            memoryMb = 6144,
             players = 20,
             viewDistance = 10,
             simulationDistance = 8,
